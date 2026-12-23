@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Yayasan Marliza</title>
+<style>
+body{font:15px system-ui,sans-serif;background:#faf9f5;color:#1f1f1e;max-width:1000px;margin:auto;padding:20px}
+h1{font:400 30px Georgia,serif;margin:0}h2{font-size:17px;margin:0 0 12px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:12px 0}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.c{background:#fff;border:1px solid #e5e3da;border-radius:10px;padding:18px;min-width:0}
+.big{display:block;font:400 30px Georgia,serif}small{color:#66655f}
+.r{display:flex;justify-content:space-between;gap:8px}
+.t{height:8px;background:#e5e3da;border-radius:4px;margin:4px 0 12px}.t i{display:block;height:8px;border-radius:4px;background:#c2553a}
+#chart{display:flex;align-items:flex-end;gap:4px;height:180px}
+#chart div{flex:1;display:flex;align-items:flex-end;height:100%}#chart i{flex:1;background:#c2553a}#chart i+i{background:#2f7f7a}
+#donut{width:160px;height:160px;border-radius:50%;margin:0 auto 12px}
+button{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:6px;font:inherit;cursor:pointer;border-radius:8px}
+button[aria-pressed=true]{background:#e5e3da;font-weight:600}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px;border-bottom:1px solid #e5e3da}
+</style></head><body>
+<h1>Dashboard Yayasan Marliza</h1>
+<p>Memperkasa ibu tunggal dan anak-anak kurang bernasib baik. <a href="./">Laman utama</a></p>
+<p><small>Data contoh untuk tugasan kelas, bukan rekod sebenar. Bajet dan sasaran ialah anggaran proposal.</small></p>
+<label>Tunjukkan sehingga bulan <select id="m"></select></label>
+<div class="g" id="cards"></div>
+<div class="g two">
+<section class="c"><h2>Dana diterima (merah) dan dibelanja (hijau), bulan 1-12</h2><div id="chart"></div></section>
+<section class="c"><h2>Kemajuan KPI</h2><div id="kpi"></div></section>
+<section class="c"><h2>Bajet mengikut modul</h2><div id="donut"></div><div id="bud"></div><p id="info"></p></section>
+<section class="c"><h2>Sasaran sumber dana (RM)</h2><div id="fund"></div></section>
+</div>
+<section class="c"><h2>Aktiviti</h2><table><thead><tr><th>Bulan</th><th>Aktiviti</th><th>Status</th></tr></thead><tbody id="act"></tbody></table></section>
+<script>
+var IN=[6000,8000,9500,11000,12000,15500,13000,12500,14000,13500,12000,15500];
+var OUT=[4000,6000,8500,10000,11000,13500,12000,11500,13000,12000,11500,15000];
+var FAM=[10,14,18,22,24,26,27,28,29,29,30,30],KID=[14,20,28,34,38,42,44,46,47,48,49,50];
+var MUM=[0,0,0,0,0,13,13,13,13,26,26,26],BIZ=[0,0,0,0,0,0,3,5,6,8,9,10];
+var BUD=[['Dapur Kasih',54000,'30 keluarga × RM150 × 12 bulan','#c2553a'],['Anak Cemerlang',30000,'50 anak × RM600','#2f7f7a'],['Ibu Berdaya',24000,'30 ibu × RM800','#d99b2b'],['Niaga Mama',15000,'10 ibu × RM1,500','#5b6bb5'],['Ruang Sokongan',9000,'12 sesi × RM750','#8a5a83'],['Operasi dan pentadbiran',28000,'Penyelaras, audit, sistem, guaman','#7a8b45']];
+var FUND=[['Tajaan CSR korporat',70000],['Derma individu dan kempen',35000],['Pengasas dan keluarga',30000],['Geran dan rakan strategik',25000]];
+var ACT=[[1,'Pengagihan bakul makanan pertama'],[2,'Program kembali ke sekolah'],[4,'Sesi kumpulan sokongan'],[6,'Latihan masakan kohort 1'],[7,'Serahan modal mikro'],[10,'Latihan digital kohort 2'],[12,'Majlis laporan tahunan']];
+function $(id){return document.getElementById(id)}
+function fmt(n){return n.toLocaleString('en-MY')}
+function sum(a,n){return a.slice(0,n).reduce(function(x,y){return x+y},0)}
+function bar(label,v,max){return '<div class="r"><span>'+label+'</span><span>'+fmt(v)+'</span></div><div class="t"><i style="width:'+Math.min(100,v/max*100)+'%"></i></div>'}
+function draw(){
+var m=+$('m').value,k=m-1;
+var k4=[['Keluarga dibantu',FAM[k],30],['Anak disokong',KID[k],50],['Ibu dilatih',MUM[k],30],['Dana terkumpul (RM)',sum(IN,m),160000]];
+$('cards').innerHTML=k4.map(function(c){return '<div class="c">'+c[0]+'<span class="big">'+fmt(c[1])+'</span><small>sasaran '+fmt(c[2])+'</small></div>'}).join('');
+$('kpi').innerHTML=k4.concat([['Usahawan diberi modal',BIZ[k],10],['Dana dibelanja (RM)',sum(OUT,m),160000]]).map(function(c){return bar(c[0]+' / '+fmt(c[2]),c[1],c[2])}).join('');
+$('chart').innerHTML=IN.map(function(v,i){return '<div style="opacity:'+(i<m?1:.2)+'" title="Bulan '+(i+1)+': diterima RM'+fmt(v)+', dibelanja RM'+fmt(OUT[i])+'"><i style="height:'+v/155+'%"></i><i style="height:'+OUT[i]/155+'%"></i></div>'}).join('');
+$('act').innerHTML=ACT.map(function(a){return '<tr><td>'+a[0]+'</td><td>'+a[1]+'</td><td>'+(a[0]<=m?'Selesai':'Akan datang')+'</td></tr>'}).join('');
+}
+function pick(p){
+var at=0;
+$('donut').style.background='conic-gradient('+BUD.map(function(b){var s=at;at+=b[1]/1600;return b[3]+' '+s+'% '+at+'%'}).join()+')';
+$('bud').innerHTML=BUD.map(function(b,i){return '<button aria-pressed="'+(i===p)+'" onclick="pick('+i+')"><span style="border-left:10px solid '+b[3]+';padding-left:6px">'+b[0]+'</span><span>RM'+fmt(b[1])+'</span></button>'}).join('');
+$('info').textContent=BUD[p][2];
+}
+for(var i=1;i<=12;i++)$('m').add(new Option('Bulan '+i,i));
+$('m').value=12;$('m').onchange=draw;draw();pick(0);
+$('fund').innerHTML=FUND.map(function(f){return bar(f[0],f[1],160000)}).join('');
+</script>
+</body></html>
