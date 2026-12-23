@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yayasan Marliza</title>
+<meta name="description" content="Yayasan Marliza menyokong ibu tunggal dan anak-anak kurang bernasib baik di seluruh Malaysia. Berpangkalan di Bertam, Pulau Pinang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--manggis:#3b0c1f;--manggis-2:#5a1833;--emas:#dcb067;--kelabu:#f4f2f3;--garis:#d9d1d4;--dakwat:#24141a;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--dakwat);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;max-width:100%;height:auto;object-fit:cover}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.7vw,46px)}
+h3{font-size:25px}
+p{margin:0;max-width:60ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+.band{padding:clamp(60px,8vw,116px) var(--g)}
+.isi{max-width:1200px;margin:auto}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.kelabu{background:var(--kelabu)}
+.langkau{position:absolute;left:-999px}
+.langkau:focus{left:12px;top:12px;z-index:9;background:#fff;padding:12px}
+
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--garis);padding:10px max(var(--g),calc((100vw - 1200px)/2));display:flex;align-items:center;gap:30px}
+.jenama{font:500 23px "Source Serif 4",Georgia,serif;color:var(--manggis);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px}
+nav a{text-decoration:none;padding:10px 0;font-weight:500;font-size:16px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:4px;background:var(--emas);border:1px solid var(--emas);color:var(--manggis);font-weight:600;text-decoration:none}
+.btn:hover{background:#e9c588;border-color:#e9c588}
+.btn.garis{background:transparent;border-color:currentColor;color:#fff}
+.btn.garis:hover{background:#fff;color:var(--manggis)}
+.btn.gelap{background:var(--manggis);border-color:var(--manggis);color:#fff}
+.btn.gelap:hover{background:var(--manggis-2)}
+header .btn{min-height:44px;padding:6px 20px}
+.butang{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{background:var(--manggis);color:#fff;display:grid;grid-template-columns:1.2fr 1fr;min-height:min(740px,calc(100vh - 65px))}
+.hero>div{padding:60px 6vw 60px max(var(--g),calc((100vw - 1200px)/2));align-self:center}
+.hero h1{font-size:clamp(38px,4.9vw,64px);line-height:1.06}
+.hero p{margin:26px 0 36px;font-size:19px;max-width:46ch}
+.gambar{position:relative}
+.gambar img{position:absolute;inset:0;height:100%;object-position:20% 40%}
+
+.fakta{padding:0 var(--g);border-bottom:1px solid var(--garis)}
+.fakta ul{list-style:none;margin:auto;padding:0;max-width:1200px;display:grid;grid-template-columns:repeat(4,1fr)}
+.fakta li{padding:28px 20px;border-left:1px solid var(--garis);font:500 19px/1.3 "Source Serif 4",Georgia,serif;color:var(--manggis)}
+.fakta li:first-child{border:0;padding-left:0}
+
+.tentang .isi{align-items:center}
+.tentang img{aspect-ratio:1;object-position:50% 78%}
+.tentang p{margin-top:22px}
+
+.bantuan h2{max-width:20ch}
+.bantuan h2+p{margin:18px 0 48px}
+.utama{display:grid;grid-template-columns:1.6fr 1fr;background:#fff;margin-bottom:28px}
+.utama img{aspect-ratio:16/10}
+.utama div{padding:clamp(24px,4vw,52px);align-self:center}
+.kecil{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.kecil article{background:#fff}
+.kecil img{aspect-ratio:16/9}
+.kecil div{padding:28px clamp(24px,3vw,36px) 34px}
+article p{margin-top:10px}
+
+.pinang{position:relative;color:#fff;background:var(--manggis);display:grid;align-items:end;min-height:min(620px,80vh)}
+.pinang img{position:absolute;inset:0;height:100%}
+.pinang::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(36 8 20/.88),rgb(36 8 20/.1) 85%)}
+.pinang div{position:relative;z-index:1;width:100%}
+.pinang p{margin-top:16px;font-size:19px}
+
+.derma h2+p{margin:20px 0 32px}
+.cara{list-style:none;margin:0;padding:0}
+.cara li{padding:20px 0;border-top:1px solid var(--garis)}
+.cara strong{display:block;font:500 21px "Source Serif 4",Georgia,serif;color:var(--manggis);margin-bottom:2px}
+.akaun{background:var(--manggis);color:#fff;padding:clamp(28px,4vw,52px);align-self:start}
+.akaun dl{margin:22px 0 28px}
+.akaun p{font-size:16px}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:13px 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+dt{font-weight:600}
+dd{margin:0;overflow-wrap:anywhere}
+
+.mohon h2+p{margin:20px 0 30px}
+.mohon ol{margin:0;padding:0 0 0 1.4em}
+.mohon li{padding:14px 0 14px 10px}
+.mohon li::marker{font:500 22px "Source Serif 4",Georgia,serif;color:var(--manggis-2)}
+.mohon strong{display:block;font-size:19px}
+.hubungi p{margin-top:18px}
+
+.laluan{display:grid;grid-template-columns:1fr 1fr}
+.laluan a{text-decoration:none;padding:clamp(40px,5vw,72px) max(var(--g),calc((100vw - 1200px)/2)) clamp(40px,5vw,72px) 5vw;background:var(--kelabu)}
+.laluan a:first-child{background:var(--emas);color:var(--manggis);padding-left:max(var(--g),calc((100vw - 1200px)/2));padding-right:5vw}
+.laluan h2{font-size:clamp(27px,3vw,37px)}
+.laluan p{margin:14px 0 24px;max-width:42ch}
+.laluan span{font-weight:600;text-decoration:underline;text-underline-offset:6px}
+.laluan a:hover span{text-decoration-thickness:3px}
+.laluan a:focus-visible{outline-color:var(--manggis);outline-offset:-6px}
+
+.kad{background:#fff;padding:clamp(22px,4vw,48px);align-self:start}
+.borang-derma{background:var(--kelabu);margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:1fr 2fr;gap:28px clamp(28px,5vw,72px)}
+.borang-derma div p{margin-top:12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.mohon form{margin-top:24px}
+.penuh{grid-column:1/-1}
+label{font-weight:600;font-size:16px;align-self:end}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border:1px solid #85727a;border-radius:4px;background:#fff;color:inherit;font:16px/1.5 Figtree,system-ui,sans-serif}
+textarea{resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,form .btn:focus-visible{outline-color:var(--manggis-2)}
+button{font:inherit;cursor:pointer}
+.nota{font-size:14px}
+.status{font-weight:600;color:var(--manggis-2)}
+.status:empty{display:none}
+
+footer{background:var(--manggis);color:#fff;padding:52px var(--g) 36px}
+footer .atas{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer .jenama{color:#fff}
+footer p{font-size:15px}
+footer .kredit{max-width:none;margin-top:32px;padding-top:22px;border-top:1px solid rgb(255 255 255/.22);font-size:14px}
+
+@media(max-width:900px){header nav{display:none}.fakta ul{grid-template-columns:1fr 1fr}.fakta li:nth-child(3){border-left:0;padding-left:0}.borang-derma{grid-template-columns:1fr}.mohon .dua{grid-template-columns:1fr}}
+@media(max-width:680px){
+  .hero,.dua,.utama,.kecil,.fakta ul,.laluan,form{grid-template-columns:1fr}
+  .hero>div{padding:44px var(--g) 40px}
+  .gambar{aspect-ratio:1/.95}
+  .hero .btn{flex:1 1 100%}
+  .laluan a,.laluan a:first-child{padding:36px var(--g)}
+  .fakta li{padding:16px 0;border-left:0;border-top:1px solid var(--garis);font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="langkau" href="#utama">Terus ke kandungan</a>
+
+<header>
+  <a class="jenama" href="#utama">Yayasan Marliza</a>
+  <nav aria-label="Menu utama">
+    <a href="#tentang">Tentang kami</a>
+    <a href="#bantuan">Fokus bantuan</a>
+    <a href="#mohon">Mohon bantuan</a>
+    <a href="#hubungi">Hubungi</a>
+  </nav>
+  <a class="btn" href="#derma">Menyumbang</a>
+</header>
+
+<main id="utama">
+  <section class="hero">
+    <div>
+      <h1>Masa depan seorang anak boleh bermula dengan sumbangan anda</h1>
+      <p>Di seluruh Malaysia, ada ibu yang membesarkan anak seorang diri dengan pilihan yang semakin sempit. Bersama anda, Yayasan Marliza mahu membuka semula pilihan itu.</p>
+      <div class="butang">
+        <a class="btn" href="#derma">Saya mahu menyumbang</a>
+        <a class="btn garis" href="#mohon">Saya perlukan bantuan</a>
+      </div>
+    </div>
+    <div class="gambar" style="padding:0;align-self:stretch"><img src="images/anak-tingkap.jpg" width="1400" height="2100" alt="Seorang anak kecil memandang ke luar tingkap" fetchpriority="high"></div>
+  </section>
+
+  <section class="fakta" aria-label="Mengenai yayasan">
+    <ul>
+      <li>Milik bumiputera</li>
+      <li>Pemilik rakyat Malaysia</li>
+      <li>Berpangkalan di Bertam, Pulau Pinang</li>
+      <li>Terbuka kepada seluruh Malaysia</li>
+    </ul>
+  </section>
+
+  <section class="laluan" aria-label="Pilih laluan anda">
+    <a href="#borang-derma">
+      <h2>Saya mahu menyumbang</h2>
+      <p>Untuk individu, syarikat dan sukarelawan yang mahu membantu dari mana-mana negeri.</p>
+      <span>Isi borang sumbangan</span>
+    </a>
+    <a href="#borang-mohon">
+      <h2>Saya perlukan bantuan</h2>
+      <p>Untuk ibu tunggal dan penjaga anak-anak yang memerlukan sokongan, di mana sahaja di Malaysia.</p>
+      <span>Isi borang permohonan</span>
+    </a>
+  </section>
+
+  <section class="band tentang" id="tentang">
+    <div class="isi dua">
+      <div>
+        <h2>Mereka tidak kurang usaha. Mereka kurang sokongan.</h2>
+        <p>Seorang ibu tunggal ialah pencari nafkah, penjaga dan guru pertama anaknya pada masa yang sama. Apabila pendapatan terputus, yang mula dikorbankan ialah makanan di dapur dan yuran persekolahan.</p>
+        <p>Yayasan Marliza ditubuhkan untuk berdiri di sisi keluarga ini. Kami mahu bantuan yang meringankan hari ini dan membina keupayaan untuk esok, supaya seorang ibu dapat berdikari dengan maruah.</p>
+      </div>
+      <img src="images/ibu-bangku.jpg" width="1400" height="2100" loading="lazy" alt="Seorang ibu duduk bersama anak perempuannya di bangku merah">
+    </div>
+  </section>
+
+  <section class="band kelabu bantuan" id="bantuan">
+    <div class="isi">
+      <h2>Ke mana sumbangan anda dihalakan</h2>
+      <p>Tiga keperluan yang saling berkait: anak yang terus belajar, dapur yang berisi dan ibu yang mampu menjana pendapatan.</p>
+      <article class="utama">
+        <img src="images/kelas.jpg" width="1400" height="933" loading="lazy" alt="Seorang guru bertudung membantu kanak-kanak prasekolah di dalam kelas">
+        <div>
+          <h3>Pendidikan anak</h3>
+          <p>Kelengkapan sekolah dan sokongan pembelajaran, kerana kesempitan hidup ibu bapa tidak patut menentukan sejauh mana seorang anak boleh pergi.</p>
+        </div>
+      </article>
+      <div class="kecil">
+        <article>
+          <img src="images/makanan.jpg" width="1400" height="2100" loading="lazy" alt="Barangan dapur disusun ke dalam kotak">
+          <div><h3>Keperluan dapur</h3><p>Barangan makanan asas untuk keluarga yang sedang melalui bulan paling sukar.</p></div>
+        </article>
+        <article>
+          <img src="images/jahitan.jpg" width="1400" height="933" loading="lazy" alt="Tangan menjahit kain hijau dengan mesin jahit">
+          <div><h3>Kemahiran ibu</h3><p>Peluang mempelajari kemahiran seperti jahitan, supaya bantuan hari ini menjadi pendapatan esok.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pinang">
+    <img src="images/pulau-pinang.jpg" width="2000" height="1333" loading="lazy" alt="Pemandangan udara bandar dan jambatan di Pulau Pinang">
+    <div class="band"><div class="isi">
+      <h2>Berpangkalan di Bertam, untuk seluruh Malaysia</h2>
+      <p>Rumah kami di Pulau Pinang, tetapi kesusahan tidak mengenal sempadan negeri. Dari Perlis hingga ke Sabah, sesiapa sahaja boleh memohon dan sesiapa sahaja boleh menyumbang.</p>
+    </div></div>
+  </section>
+
+  <section class="band derma" id="derma">
+    <div class="isi dua">
+      <div>
+        <h2>Pilih cara anda membuat perubahan</h2>
+        <p>Besar atau kecil, setiap sumbangan memberi seorang ibu satu perkara kurang untuk dirisaukan.</p>
+        <ul class="cara">
+          <li><strong>Sumbangan individu</strong>Sekali atau setiap bulan, mengikut kemampuan anda.</li>
+          <li><strong>Kerjasama korporat</strong>Salurkan program tanggungjawab sosial syarikat anda kepada keluarga yang memerlukan.</li>
+          <li><strong>Sumbangan barangan</strong>Barangan dapur, kelengkapan sekolah atau peralatan jahitan.</li>
+          <li><strong>Masa dan kepakaran</strong>Ajar satu kemahiran, bimbing seorang anak atau bantu di lapangan.</li>
+        </ul>
+      </div>
+      <div class="akaun">
+        <h3>Akaun rasmi yayasan</h3>
+        <dl>
+          <div><dt>Nama akaun</dt><dd data-isi="namaAkaun"></dd></div>
+          <div><dt>Bank</dt><dd data-isi="bank"></dd></div>
+          <div><dt>Nombor akaun</dt><dd data-isi="noAkaun"></dd></div>
+        </dl>
+        <p>Ada soalan sebelum menyumbang? Tanya kami tentang pendaftaran yayasan dan rancangan penggunaan dana.</p>
+      </div>
+    </div>
+    <div class="isi kad borang-derma">
+      <div>
+        <h3>Borang sumbangan</h3>
+        <p>Beritahu kami cara anda mahu membantu. Kami akan berbincang dengan anda tentang langkah seterusnya.</p>
+      </div>
+      <form id="borang-derma" data-salam="Saya ingin menyumbang">
+          <label for="d-nama">Nama atau syarikat<input id="d-nama" name="Nama" autocomplete="name" required maxlength="100"></label>
+          <label for="d-tel">Nombor telefon<input id="d-tel" name="Telefon" type="tel" autocomplete="tel" required maxlength="20" pattern="[0-9+ \-]{9,20}" title="Contoh: 012-345 6789"></label>
+          <label for="d-negeri">Negeri<select id="d-negeri" name="Negeri" required><option value="">Pilih</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Labuan</option><option>W.P. Putrajaya</option></select></label>
+          <label for="d-jenis">Cara menyumbang<select id="d-jenis" name="Cara menyumbang" required><option value="">Pilih</option><option>Sumbangan individu</option><option>Kerjasama korporat</option><option>Sumbangan barangan</option><option>Masa dan kepakaran</option></select></label>
+          <label class="penuh" for="d-nota">Catatan (tidak wajib)<textarea id="d-nota" name="Catatan" rows="3" maxlength="600"></textarea></label>
+          <button class="btn gelap penuh">Hantar niat sumbangan</button>
+          <p class="nota penuh">Butiran anda dibuka sebagai mesej WhatsApp untuk anda semak dan hantar sendiri. Laman ini tidak menyimpannya.</p>
+          <p class="status penuh" role="status"></p>
+        </form>
+    </div>
+  </section>
+
+  <section class="band kelabu mohon" id="mohon">
+    <div class="isi dua">
+      <div>
+        <h2>Anda tidak perlu menanggungnya sendirian</h2>
+        <p>Meminta bantuan bukan tanda lemah. Ibu tunggal dan penjaga anak-anak yang memerlukan boleh memohon dari mana-mana negeri di Malaysia.</p>
+        <ol>
+          <li><strong>Isi borang permohonan</strong>Nyatakan lokasi, bilangan anak dan bantuan yang diperlukan.</li>
+          <li><strong>Kami mengenali keluarga anda</strong>Perbualan ringkas untuk memahami keperluan sebenar.</li>
+          <li><strong>Bantuan disusun</strong>Kami maklumkan bantuan yang dapat diberi dan langkah seterusnya.</li>
+        </ol>
+      </div>
+      <div class="kad">
+        <h3>Borang permohonan bantuan</h3>
+        <form id="borang-mohon" data-salam="Permohonan bantuan">
+          <label for="m-nama">Nama penuh<input id="m-nama" name="Nama" autocomplete="name" required maxlength="100"></label>
+          <label for="m-tel">Nombor telefon<input id="m-tel" name="Telefon" type="tel" autocomplete="tel" required maxlength="20" pattern="[0-9+ \-]{9,20}" title="Contoh: 012-345 6789"></label>
+          <label for="m-negeri">Negeri<select id="m-negeri" name="Negeri" required><option value="">Pilih</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Labuan</option><option>W.P. Putrajaya</option></select></label>
+          <label for="m-bandar">Daerah atau bandar<input id="m-bandar" name="Daerah/bandar" required maxlength="60"></label>
+          <label for="m-anak">Bilangan anak<input id="m-anak" name="Bilangan anak" type="number" min="0" max="30" required></label>
+          <label for="m-jenis">Bantuan diperlukan<select id="m-jenis" name="Bantuan diperlukan" required><option value="">Pilih</option><option>Pendidikan anak</option><option>Keperluan dapur</option><option>Kemahiran ibu</option><option>Lain-lain</option></select></label>
+          <label class="penuh" for="m-cerita">Ceritakan keadaan anda (tidak wajib)<textarea id="m-cerita" name="Keadaan" rows="4" maxlength="600"></textarea></label>
+          <button class="btn gelap penuh">Hantar permohonan</button>
+          <p class="nota penuh">Butiran anda dibuka sebagai mesej WhatsApp untuk anda semak dan hantar sendiri. Laman ini tidak menyimpannya.</p>
+          <p class="status penuh" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="band hubungi" id="hubungi">
+    <div class="isi dua">
+      <div>
+        <h2>Mulakan perbualan dengan kami</h2>
+        <p>Untuk sumbangan, kerjasama korporat, sukarelawan dan permohonan bantuan.</p>
+      </div>
+      <dl>
+        <div><dt>WhatsApp</dt><dd data-isi="whatsapp"></dd></div>
+        <div><dt>E-mel</dt><dd data-isi="emel"></dd></div>
+        <div><dt>Alamat</dt><dd data-isi="alamat"></dd></div>
+        <div><dt>No. pendaftaran</dt><dd data-isi="noPendaftaran"></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="isi">
+    <div class="atas">
+      <div>
+        <a class="jenama" href="#utama">Yayasan Marliza</a>
+        <p>Bertam, Pulau Pinang, Malaysia</p>
+      </div>
+      <nav aria-label="Menu bawah">
+        <a href="#tentang">Tentang kami</a>
+        <a href="#bantuan">Fokus bantuan</a>
+        <a href="#derma">Menyumbang</a>
+        <a href="#mohon">Mohon bantuan</a>
+        <a href="#hubungi">Hubungi</a>
+      </nav>
+    </div>
+    <p class="kredit">Gambar hiasan sahaja, bukan penerima bantuan. Foto: <a href="https://unsplash.com/@nuarharuha">NHN</a> dan <a href="https://unsplash.com/@flaxeco">Volha Flaxeco</a> di Unsplash; <a href="https://www.pexels.com/photo/teacher-in-hijab-and-pupils-14536291/">Irwan Zahuri</a>, <a href="https://www.pexels.com/photo/aerial-view-of-penang-cityscape-at-sunrise-33985412/">Richard L</a> dan <a href="https://www.pexels.com/photo/bread-vegetables-faceless-fruits-6591151/">foto makanan</a> di Pexels.</p>
+  </div>
+</footer>
+
+<script>
+// ISI DI SINI: maklumat rasmi yayasan. Yang kosong dipaparkan sebagai "Akan diumumkan".
+const MAKLUMAT = {
+  whatsapp: "",       // format antarabangsa tanpa + atau ruang, contoh 60XXXXXXXXX
+  emel: "",
+  alamat: "",
+  noPendaftaran: "",
+  namaAkaun: "",
+  bank: "",
+  noAkaun: ""
+};
+
+for (const el of document.querySelectorAll("[data-isi]")) {
+  const kunci = el.dataset.isi, nilai = MAKLUMAT[kunci];
+  const href = { whatsapp: "https://wa.me/", emel: "mailto:" }[kunci];
+  if (nilai && href) {
+    const a = document.createElement("a");
+    a.href = href + nilai;
+    a.textContent = kunci === "whatsapp" ? "+" + nilai : nilai;
+    el.append(a);
+  } else el.textContent = nilai || "Akan diumumkan";
+}
+
+for (const f of document.forms) f.addEventListener("submit", e => {
+  e.preventDefault();
+  const status = f.querySelector(".status");
+  if (!MAKLUMAT.whatsapp) {
+    status.textContent = "Borang belum boleh dihantar kerana nombor WhatsApp yayasan belum diumumkan.";
+    return;
+  }
+  const baris = [...new FormData(f)].filter(([, v]) => v.trim()).map(([k, v]) => k + ": " + v.trim());
+  const mesej = ["Yayasan Marliza - " + f.dataset.salam, ...baris].join("\n");
+  status.textContent = "WhatsApp dibuka. Semak mesej anda, kemudian tekan hantar di sana.";
+  window.open("https://wa.me/" + MAKLUMAT.whatsapp + "?text=" + encodeURIComponent(mesej), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
